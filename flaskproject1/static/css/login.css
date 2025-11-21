@@ -1,0 +1,56 @@
+body{
+    margin: 0;
+}
+.form-div{
+    width: 350px;
+    height: 400px;
+    margin-top: 60px;
+    border: solid black 2px;
+    border-radius: 7px;
+}
+
+.formInput{
+    margin: 6px;
+    border: solid black 1px;
+    border-radius: 5px;
+    padding: 7px 7px;
+    font-size: 18px;
+}
+
+ul{
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: right;
+}
+
+ul li a{
+    display: block;
+    color: black;
+    padding: 14px 16px;
+    text-decoration: none;
+}
+
+ul li a:hover{
+    background-color: lightgray;
+}
+
+#usernameinput{
+    margin-top: 40px;
+}
+
+button{
+    margin-top: 70px;
+    padding: 10px 87px;
+    font-size: 20px;
+}
+
+#passwordinput{
+    margin-top: 12px;
+}
+
+.error{
+    font-size: 20px;
+}

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=devide-width, initial-scale=1.0">
+    <title>What are others thinking?</title>
+    <link rel="stylesheet" href="../static/css/otherthoughts.css">
+</head>
+<body>
+    <main>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+        </ul>
+        {% block content %}
+
+        <form action="{{ url_for('otherthoughts') }}" method="post" class="thoughtform">
+            {% include './messages.html' %}
+            <center>
+                <div class="form-div">
+                    <h1>What are others thinking?</h1>
+                    <h3>Enter a username to find out what that user is thinking!</h3>
+                    <p class="error">{{error}}</p>
+                    <label for="username">
+                        <input class="form-input" type="text" name="username" placeholder="Enter username" required>
+                    </label><br>
+                    <button class="form-button">Search</button>
+                    <p id="useristhinking">{{useristhinking}}</p>
+                    <div class="thoughtview">
+                        <p id="thought">{{userthoughts}}</p>
+                    </div>
+                </div>
+            </center>
+        </form>
+
+        {% endblock %}
+    </main>
+</body>

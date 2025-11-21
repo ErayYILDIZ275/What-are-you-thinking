@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang=en>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="../static/css/index.css">
+</head>
+
+<body>
+    <main>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+        </ul>
+        <center>
+            {% block content %}
+            {% include './messages.html' %}
+            <h1>What are you thinking?</h1>
+            <form action="{{ url_for('index') }}" method="post" class="query-form">
+                <div class="textdiv">
+                    <p class="error">{{error}}</p>
+                    <label for="thoughts">
+                        <textarea class="thoughtstextarea" name="thoughts" id="thoughts" cols=90 rows=25 required placeholder="Enter your thoughts..."></textarea>
+                    </label>
+                    <p class="otheruserslink">Would you like to see what other users are thinking? Click <a href="/otherusers">here</a></p>
+                </div>
+                <button class="button">Enter</button>
+            </form>
+            {% endblock %}
+        </center>
+    </main>
+</body>

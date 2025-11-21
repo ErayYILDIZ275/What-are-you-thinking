@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>What are you thinking?</title>
+    <link rel="stylesheet" href="../static/css/login.css">
+</head>
+<body>
+    <main>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+        </ul>
+        {% block content %}
+        
+        <form action="{{ url_for('login') }}" method="post" class="loginForm">
+            {% include './messages.html' %}
+            <center>
+                <div class="form-div">
+                    <h1>Login</h1>
+                    <p class='error'>{{error}}</p>
+                    <label for="username">
+                        <input class="formInput" type="text" name="username" placeholder="Enter username" id="usernameinput" required>
+                    </label>
+                    <label for="password">
+                        <input class="formInput" type="password" name="password" placeholder="Enter password" id="passwordinput" required>
+                    </label><br>
+                    <button class="form_button">Login</button>
+                </div>
+            </center>
+        </form>
+        {% endblock %}
+    </main>
+</body>
